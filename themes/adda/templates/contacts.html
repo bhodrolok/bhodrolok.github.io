@@ -12,6 +12,7 @@
 
   <div class="prose">
     {%- if config.extra.contact_links %}
+    will likely respond earliest via email or telegram
     <ul>
       {%- for link in config.extra.contact_links %}
       <li><a href="{{ link.url }}"{% if link.rel_me | default(value=false) %} rel="me"{% endif %}>{{ link.name }}</a></li>
