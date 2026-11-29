@@ -375,6 +375,9 @@ main {
   }
 
   .changes-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
     color: var(--text-soft);
     text-decoration-color: var(--border);
 
@@ -641,7 +644,7 @@ main {
   gap: 0.15rem;
 }
 
-.footer-source .arrow {
+.arrow {
   width: 11px;
   height: 11px;
 }

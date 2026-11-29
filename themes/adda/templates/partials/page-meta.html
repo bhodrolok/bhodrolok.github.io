@@ -13,7 +13,7 @@
       <span class="meta-item">this is the {% set n = p.iterations %}{% include "partials/ordinal.html" %} iteration of this page!</span>
       {%- endif %}
       {%- if config.extra.source_url and p.rel %}
-      <span class="meta-item"><a class="changes-link" href="{{ config.extra.source_url }}/commits/{{ config.extra.source_branch | default(value='main') }}/content/{{ p.rel }}">See all changes</a></span>
+      <span class="meta-item"><a class="changes-link" href="{{ config.extra.source_url }}/commits/{{ config.extra.source_branch | default(value='main') }}/content/{{ p.rel }}">See all changes<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
       {%- endif %}
     </div>
     {% endif %}
