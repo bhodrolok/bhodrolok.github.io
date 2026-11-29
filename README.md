@@ -8,18 +8,13 @@ Built with [Zola](https://www.getzola.org/) (v0.23.6) and the custom, in-repo
 [`adda`](themes/adda) theme. No theme submodules — the whole theme lives in
 `themes/adda/` and is configured from `zola.toml`.
 
-## Pages
-
-`/` · `/about` · `/uses` · `/now` · `/colophon` · `/contacts` · `/blogroll` ·
-`/links` · `/sitemap`
-
 ## Local development
 
 Zola needs to be installed ([installation docs](https://www.getzola.org/documentation/getting-started/installation/)).
 
 ```sh
-./scripts/serve.sh        # build-info + zola serve
-./scripts/build.sh        # build-info + zola build + build-time injection
+./scripts/serve.sh
+./scripts/build.sh
 ```
 
 `scripts/build.sh` is the important one. It:
@@ -38,16 +33,8 @@ simply omit the git-derived parts (the template's `load_data` is `required=false
 > *committed* changes. Commit, then re-run `./scripts/build-info.sh`
 > (or `./scripts/serve.sh`) to refresh them.
 
-## Deploy
+## Deployment
 
 Pushing to `main` triggers `.github/workflows/deploy-site.yaml`, which checks
 out with full history (`fetch-depth: 0` — required for the git metadata),
 installs Zola, runs `scripts/build.sh`, and publishes `public/` to `gh-pages`.
-
-## Customisation
-
-Everything site-specific lives in `zola.toml` under `[extra]`:
-identity, nav, contact links, footer toggles, SEO defaults, default colour
-mode. The four palettes (light, dark, cyberpunk, coffee) live in
-`themes/adda/sass/adda.scss`; the theme switch is a native `<select>` in the
-header, persisted with `localStorage` and defaulting to the OS preference.
