@@ -38,3 +38,14 @@ simply omit the git-derived parts (the template's `load_data` is `required=false
 Pushing to `main` triggers `.github/workflows/deploy-site.yaml`, which checks
 out with full history (`fetch-depth: 0` — required for the git metadata),
 installs Zola, runs `scripts/build.sh`, and publishes `public/` to `gh-pages`.
+
+Detailed documentation for creating a site like this of your own using zola can be found [here](https://www.getzola.org/documentation/getting-started/overview/).
+
+---
+
+Zola is part of the `Jamstack` (JavaScript, APIs, and Markup) _ecosystem_, which is a modern, simple, cross-platform, web development *approach* that emphasizes _pre-building_ websites and serving them as static files really fast.
+
+> [!NOTE]
+> This is different from sites built using Server-Side Rendering ([SSR](https://developer.mozilla.org/en-US/docs/Glossary/SSR)) where the output HTML pages are rendered dynamically on a server for each new user request, instead of serving pre-rendered/built pages. 
+
+You can read more about Jamstack [here](https://jamstack.org/) along with a list of other similar SSGs [here](https://jamstack.org/generators/).
