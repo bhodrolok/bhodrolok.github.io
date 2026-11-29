@@ -12,9 +12,10 @@ title = "/colophon"
 subtitle = "About this website"
 +++
 
-- ***Hosting***: Deployed and hosted on [GitHub Pages](https://pages.github.com/) with the source code available on [GitHub](https://github.com/bhodrolok/bhodrolok.github.io).
-- ***First published***: May 11, 2023.
-- ***Technologies used***: Developed and built using [zola](https://github.com/getzola/zola) (_v0.23.6_), which is a Rust-based static site generator, with a custom theme called [`adda`](https://github.com/bhodrolok/bhodrolok.github.io/tree/main/themes/adda), made for this site.
+- ***Hosting***: Done on a small Debian-based [VPS](https://en.wikipedia.org/wiki/Virtual_private_server), served via [Nginx](https://nginx.org/) like millions of other (apparently it powers 30% of all websites, crazy...).
+- ***Build & deploy***: The source is first pulled from [GitHub](https://github.com/bhodrolok/bhodrolok.github.io) and rebuilt on the server with a small build script. The git history also sources the created/modified dates, iteration counts, and the "Recently edited" cards on the home page.
+- ***First published***: May 11, 2023. Was previously hosted on GitHub Pages and Cloudflare Pages.
+- ***Technologies used***: Developed and built using [zola](https://github.com/getzola/zola), a Rust-based static site generator, with a custom theme called [`adda`](https://github.com/bhodrolok/bhodrolok.github.io/tree/main/themes/adda), made for this site inspired by other Zola themes including [serene](https://github.com/isunjn/serene/).
 - ***Typography***: Fonts used are [Karma](https://fonts.google.com/specimen/Karma) and [Work Sans](https://fonts.google.com/specimen/Work+Sans).
     - These are [self-hosted](https://github.com/bhodrolok/bhodrolok.github.io/tree/main/static/fonts).
 - ***Icons***: SVG icons sourced from [Remix Icon](https://remixicon.com) and [Font Awesome](https://fontawesome.com). Favicon made with [Microsoft Designer](https://designer.microsoft.com).
@@ -24,11 +25,11 @@ subtitle = "About this website"
     - Microsoft Edge
     - Mozilla Firefox
     - Safari
-    - [Floorp](https://github.com/Floorp-Projects/Floorp). 
+    - [Floorp](https://github.com/Floorp-Projects/Floorp)
 - ***Commenting system***: Previously enabled by [giscus](https://giscus.app) which uses [GitHub Discussions](https://github.com/features/discussions).
     - Will _eventually_ migrate to remark42 or something similar...
 - _Any_ questions or concerns about this website, or its operation, can be submitted by:
-    - reaching out to me (contacts in the footer or in [this page](../contacts) ) 
+    - reaching out to me (contact links in the footer or in [this page](../contacts) ) 
     - creating a [GitHub issue](https://github.com/bhodrolok/bhodrolok.github.io/issues) for this repo
   
 ---
