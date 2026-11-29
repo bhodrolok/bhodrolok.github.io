@@ -7,11 +7,14 @@ template = "prose.html"
 subtitle = "blogs that I find interesting"
 +++
 
-The sites below are ones I actually read, not just bookmarked.
+Shoutout to these sites!
 
-- [The Marginalian](https://www.themarginalian.org) — essays on art, science, and the search for meaning.
-- [sive.rs](https://sive.rs) — Derek Sivers; short, direct, useful.
-- [Hacker News](https://news.ycombinator.com) — noise with occasional gold.
-- [Lobsters](https://lobste.rs) — smaller, more technical.
-
-Want to be on this list? [Email me](mailto:ranadipcj@proton.me).
+- [seirdy.one](https://seirdy.one)
+- [without.boats](https://without.boats)
+- [shreyb.dev](https://shreyb.dev/blog)
+- [kghose.github.io](https://kghose.github.io)
+- [tyblog](https://blog.tjll.net/blog)
+- [matklad](https://matklad.github.io)
+- [arne.me](https://arne.me)
+- [maxdeviant](https://maxdeviant.com/posts)
+- [adamj.eu](https://adamj.eu/tech)
