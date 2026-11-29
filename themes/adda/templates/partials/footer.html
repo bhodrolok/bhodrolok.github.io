@@ -19,7 +19,7 @@
         <a href="{{ get_url(path='/sitemap', trailing_slash=true) }}">/sitemap</a>
         {%- endif %}
         {%- if config.extra.source_url and config.extra.footer.show_source | default(value=true) %}
-        <a class="footer-source" href="{{ config.extra.source_url }}">source<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="footer-source" href="{{ config.extra.source_url }}">site source<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         {%- endif %}
       </div>
       {%- if config.extra.contact_links and config.extra.footer.show_contact | default(value=true) %}
