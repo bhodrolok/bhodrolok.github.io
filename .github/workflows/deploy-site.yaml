@@ -1,49 +1,44 @@
-# https://docs.github.com/en/actions/learn-github-actions/variables#default-environment-variables
-# https://www.getzola.org/documentation/deployment/github-pages/
 name: Deploy Zola Site to GitHub Pages
-run-name: ${{ github.actor }}'s building & deploying the zola site to GitHub Pages! 
 
 on:
   push:
     branches:
-      - main 
-
-  #pull_request:
-
-  # Allows workflow to be manually run from the Actions tab
+      - main
   workflow_dispatch:
-  
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    # Build, not deploy, iff PR
-    if: github.ref != 'refs/heads/main'
-    steps:
-      - name: Checkout main code so workflow can be accessed
-        uses: actions/checkout@v7.0.1
 
-      - name: build and deploy zola site to the main branch as GitHub Pages
-        uses: shalzz/zola-deploy-action@v0.23.1
-        env:
-          # https://github.com/shalzz/zola-deploy-action#environment-variables
-          BUILD_DIR: public
-          BUILD_ONLY: true
-          BUILD_FLAGS: --drafts
-          # A GitHub token is not necessary when BUILD_ONLY is true
-          # GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
-    name: Build zola site + Deploy to GitHub Pages
-
+    name: Build Zola site + deploy to GitHub Pages
     steps:
-      - name: Checkout main code so workflow can be accessed
-        uses: actions/checkout@v7.0.1
+      # fetch-depth: 0 is required: the theme derives "created", "modified"
+      # and the per-page iteration count from the file's full git history.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: build and deploy zola site to the main branch as GitHub Pages
-        uses: shalzz/zola-deploy-action@v0.23.1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          OUT_DIR: public
-          PAGES_BRANCH: gh-pages
+      - name: Install Zola
+        run: |
+          ZOLA_VERSION=0.23.6
+          curl -sSfL "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSION}/zola-v${ZOLA_VERSION}-x86_64-unknown-linux-gnu.tar.gz" \
+            | sudo tar xz -C /usr/local/bin zola
+          zola --version
+
+      - name: Build site
+        run: ./scripts/build.sh
+
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          publish_branch: gh-pages
+          cname: rana-dip.dev
