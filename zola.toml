@@ -47,7 +47,7 @@ default_theme = "system" # system | light | dark | cyberpunk | coffee
 date_format = "%b %-d, %Y"
 
 copyright = "© 2026 Ranadip Chatterjee"
-source_url = "https://github.com/Bhodrolok/Bhodrolok.github.io"
+source_url = "https://github.com/bhodrolok/bhodrolok.github.io"
 source_branch = "main"
 
 nav = [
