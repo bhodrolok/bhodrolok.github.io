@@ -14,11 +14,11 @@ subtitle = "About this website"
 
 - ***Hosting***: Deployed and hosted on [GitHub Pages](https://pages.github.com/) with the source code available on [GitHub](https://github.com/Bhodrolok/Bhodrolok.github.io).
 - ***First published***: May 11, 2023.
-- ***Technologies used***: Developed and built using [zola](https://github.com/getzola/zola) (_[v0.22.1](https://github.com/getzola/zola/releases/tag/v0.22.1)_), which is a Rust-based static site generator, with a modified version of the [serene](https://github.com/isunjn/serene) (_[v5.7.0](https://github.com/isunjn/serene/releases/tag/v5.7.0)_) theme applied.
+- ***Technologies used***: Developed and built using [zola](https://github.com/getzola/zola) (_v0.23.6_), which is a Rust-based static site generator, with a custom theme called [`adda`](https://github.com/Bhodrolok/Bhodrolok.github.io/tree/main/themes/adda), made for this site.
 - ***Typography***: Fonts used are [Karma](https://fonts.google.com/specimen/Karma) and [Work Sans](https://fonts.google.com/specimen/Work+Sans).
     - These are [self-hosted](https://github.com/bhodrolok/bhodrolok.github.io/tree/main/static/fonts).
 - ***Icons***: SVG icons sourced from [Remix Icon](https://remixicon.com) and [Font Awesome](https://fontawesome.com). Favicon made with [Microsoft Designer](https://designer.microsoft.com).
-    - These are [self-hosted](https://github.com/bhodrolok/bhodrolok.github.io/tree/main/static/icons) as well.
+    - These are [self-hosted](https://github.com/bhodrolok/bhodrolok.github.io/tree/main/static/icon) as well.
 - ***Testing***: Conducted in the latest versions of: 
     - Google Chrome
     - Microsoft Edge
