@@ -25,10 +25,10 @@ subtitle = "About this website"
     - Mozilla Firefox
     - Safari
     - [Floorp](https://github.com/Floorp-Projects/Floorp). 
-- ***Commenting system***: Enabled by [giscus](https://giscus.app) which uses [GitHub Discussions](https://github.com/features/discussions).
-    - Will eventually migrate to remark42 or something similar...
+- ***Commenting system***: Previously enabled by [giscus](https://giscus.app) which uses [GitHub Discussions](https://github.com/features/discussions).
+    - Will _eventually_ migrate to remark42 or something similar...
 - _Any_ questions or concerns about this website, or its operation, can be submitted by:
-    - reaching out to me 
+    - reaching out to me (contacts in the footer or in [this page](../contacts) ) 
     - creating a [GitHub issue](https://github.com/Bhodrolok/Bhodrolok.github.io/issues) for this repo
   
 ---
