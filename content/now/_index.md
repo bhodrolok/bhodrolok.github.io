@@ -8,7 +8,7 @@ insert_anchor_links = "none"
 [extra]
 lang = 'en'
 title = "/now"
-subtitle = "life updates as of Sep 23, 2026"
+subtitle = "life updates"
 comment = true         
 +++
 
