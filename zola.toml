@@ -38,6 +38,7 @@ anchors = "on"
 
 [extra]
 name = "Ranadip Chatterjee"
+home_label = "~/home"
 handle = "bhodrolok"
 bio = "Always Learning, Always Seeking"
 avatar = "img/avatar.webp"
@@ -58,11 +59,11 @@ nav = [
 ]
 
 contact_links = [
+  { name = "Email", icon = "email", url = "mailto:ranadipcj@proton.me", rel_me = true },
+  { name = "Telegram", icon = "telegram", url = "https://t.me/rc_exdee" },
   { name = "GitHub", icon = "github", url = "https://github.com/bhodrolok", rel_me = true },
-  { name = "Telegram", icon = "telegram", url = "https://t.me/bhodrolok" },
   { name = "Twitter", icon = "twitter", url = "https://twitter.com/bhodrolok" },
   { name = "LinkedIn", icon = "linkedin", url = "https://linkedin.com/in/ranadipc" },
-  { name = "Email", icon = "email", url = "mailto:ranadipcj@proton.me", rel_me = true },
 ]
 
 [extra.footer]
