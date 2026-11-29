@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="prose-page">
+  <header class="page-header">
+    <h1>{{ entry_title }}</h1>
+    {%- if entry.extra and entry.extra.subtitle is defined and entry.extra.subtitle %}
+    <p class="subtitle">{{ entry.extra.subtitle }}</p>
+    {%- endif %}
+  </header>
+  {% include "partials/page-meta.html" %}
+
+  {% set root = get_section(path="_index.md") %}
+  <div class="sitemap">
+    <p class="sitemap-home"><a href="{{ get_url(path='/') }}">/</a></p>
+    <ul class="sitemap-list">
+      {%- for sub in root.subsections %}
+        {%- set s = get_section(path=sub) %}
+      <li class="sitemap-section">
+        <a href="{{ s.permalink }}">{{ s.title | default(value="/") }}</a>
+        {%- if s.pages %}
+        <ul>
+          {%- for p in s.pages %}
+          <li><a href="{{ p.permalink }}">{{ p.title | default(value=p.slug) }}</a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</article>
+{% endblock content %}

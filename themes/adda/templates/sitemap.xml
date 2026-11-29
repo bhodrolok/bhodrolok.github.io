@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- set build = load_data(path="build-info.json", required=false) %}
+{%- for entry in entries %}
+  {%- set path = entry.permalink | replace(from=config.base_url, to="") %}
+  <url>
+    <loc>{{ entry.permalink }}</loc>
+    {%- if entry.updated %}
+    <lastmod>{{ entry.updated }}</lastmod>
+    {%- elif build %}
+      {%- for p in build.pages %}
+        {%- if p.url == path %}
+    <lastmod>{{ p.modified }}</lastmod>
+        {%- endif %}
+      {%- endfor %}
+    {%- endif %}
+  </url>
+{%- endfor %}
+</urlset>

@@ -1,0 +1,42 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-row footer-top">
+      <div class="footer-git">
+        {%- if build and build.site %}
+          {%- if config.extra.footer.show_git_rev | default(value=true) %}
+          <a class="footer-sha" href="{{ config.extra.source_url }}/commit/{{ build.site.sha_full }}" title="Latest commit ({{ build.site.sha_full }})">{{ build.site.sha }}</a>
+          <span class="footer-sep">·</span>
+          <span>updated <time datetime="{{ build.site.commit_date }}">{{ build.site.commit_date | date(format=date_fmt) }}</time></span>
+          {%- endif %}
+        {%- endif %}
+      </div>
+      <div class="footer-copy">{{ config.extra.copyright | default(value="© " ~ config.title) }}</div>
+    </div>
+
+    <div class="footer-row footer-bottom">
+      <div class="footer-links">
+        {%- if config.extra.footer.show_sitemap | default(value=true) %}
+        <a href="{{ get_url(path='/sitemap', trailing_slash=true) }}">/sitemap</a>
+        {%- endif %}
+        {%- if config.extra.source_url and config.extra.footer.show_source | default(value=true) %}
+        <a class="footer-source" href="{{ config.extra.source_url }}">source<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        {%- endif %}
+      </div>
+      {%- if config.extra.contact_links and config.extra.footer.show_contact | default(value=true) %}
+      <div class="footer-contact">
+        <span class="footer-label">Contact</span>
+        <span class="contact-icons">
+          {%- for link in config.extra.contact_links %}
+          {%- set svg = load_data(path="icon/" ~ link.icon ~ ".svg", required=false) %}
+          <a href="{{ link.url }}" title="{{ link.name }}" aria-label="{{ link.name }}"{% if link.rel_me | default(value=false) %} rel="me"{% endif %}>{% if svg %}<span class="icon" aria-hidden="true">{{ svg | safe }}</span>{% else %}{{ link.name }}{% endif %}</a>
+          {%- endfor %}
+        </span>
+      </div>
+      {%- endif %}
+    </div>
+
+    {%- if config.extra.footer.show_build_time | default(value=true) %}
+    <p class="footer-build">This page was generated in about <span class="build-secs">__ADDA_BUILD_TIME__</span>s by <a href="https://www.getzola.org">Zola</a>.</p>
+    {%- endif %}
+  </div>
+</footer>

@@ -1,0 +1,21 @@
+{% if entry and build %}
+  {% set rel = entry.relative_path | default(value="") %}
+  {% for p in build.pages %}
+    {% if p.rel == rel %}
+    <div class="page-meta">
+      {%- if p.created %}
+      <span class="meta-item">created <time datetime="{{ p.created }}">{{ p.created | date(format=date_fmt) }}</time></span>
+      {%- endif %}
+      {%- if p.modified %}
+      <span class="meta-item">modified <time datetime="{{ p.modified }}">{{ p.modified | date(format=date_fmt) }}</time></span>
+      {%- endif %}
+      {%- if p.iterations and p.iterations > 0 %}
+      <span class="meta-item">this is the {% set n = p.iterations %}{% include "partials/ordinal.html" %} iteration of this page!</span>
+      {%- endif %}
+      {%- if config.extra.source_url and p.rel %}
+      <span class="meta-item"><a class="changes-link" href="{{ config.extra.source_url }}/commits/{{ config.extra.source_branch | default(value='main') }}/content/{{ p.rel }}">See all changes</a></span>
+      {%- endif %}
+    </div>
+    {% endif %}
+  {% endfor %}
+{% endif %}

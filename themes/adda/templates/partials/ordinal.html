@@ -1,0 +1,8 @@
+{%- set n = n | int -%}
+{%- set m = n % 100 -%}
+{%- if m >= 11 and m <= 13 -%}{{ n }}th
+{%- elif n % 10 == 1 -%}{{ n }}st
+{%- elif n % 10 == 2 -%}{{ n }}nd
+{%- elif n % 10 == 3 -%}{{ n }}rd
+{%- else -%}{{ n }}th
+{%- endif -%}

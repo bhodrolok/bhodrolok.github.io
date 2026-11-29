@@ -1,0 +1,6 @@
+name = "adda"
+description = "A minimal, git-aware personal site theme for Zola."
+license = "MIT"
+min_version = "0.23.0"
+
+[extra]

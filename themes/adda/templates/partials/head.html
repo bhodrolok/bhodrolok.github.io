@@ -1,0 +1,90 @@
+{%- set desc = config.description | default(value="") -%}
+{%- set permalink = config.base_url -%}
+{%- if entry -%}
+  {%- if entry.description %}{% set desc = entry.description %}{% endif -%}
+  {%- set permalink = entry.permalink | default(value=config.base_url) -%}
+{%- endif -%}
+
+{%- set lastmod = "" -%}
+{%- if build and entry -%}
+  {%- for p in build.pages -%}
+    {%- if lastmod == "" and p.rel == entry.relative_path -%}
+      {%- set_global lastmod = p.modified -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- set og_image = "" -%}
+{%- if entry and entry.extra and entry.extra.og_image is defined -%}
+  {%- set og_image = entry.extra.og_image -%}
+{%- endif -%}
+{%- if og_image == "" and config.extra.seo and config.extra.seo.default_og_image is defined -%}
+  {%- set og_image = config.extra.seo.default_og_image -%}
+{%- endif -%}
+{%- if og_image != "" -%}
+  {%- if not (og_image | length > 3 and og_image[:4] == "http") -%}
+    {%- set og_image = get_url(path=og_image) -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- set og_type = "website" -%}
+{%- if entry and not is_home %}{% set og_type = "article" %}{% endif -%}
+{%- set jsonld_type = "WebPage" -%}
+{%- if is_home %}{% set jsonld_type = "WebSite" %}{% endif -%}
+{%- if entry and entry.extra and entry.extra.jsonld_type is defined %}{% set jsonld_type = entry.extra.jsonld_type %}{% endif -%}
+  <title>{{ doc_title }}</title>
+  <meta name="description" content="{{ desc }}">
+  <link rel="canonical" href="{{ permalink }}">
+
+  <link rel="icon" href="{{ get_url(path='img/favicon.ico') }}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ get_url(path='img/favicon-32x32.png') }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ get_url(path='img/favicon-16x16.png') }}">
+  <link rel="apple-touch-icon" href="{{ get_url(path='img/apple-touch-icon.png') }}">
+
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:title" content="{{ doc_title }}">
+  <meta property="og:description" content="{{ desc }}">
+  <meta property="og:type" content="{{ og_type }}">
+  <meta property="og:url" content="{{ permalink }}">
+  {%- if og_image %}
+  <meta property="og:image" content="{{ og_image }}">
+  {%- endif %}
+  {%- if lastmod %}
+  <meta property="article:modified_time" content="{{ lastmod }}">
+  {%- endif %}
+
+  {%- set twitter_card = "summary" -%}
+  {%- if og_image %}{% set twitter_card = "summary_large_image" %}{% endif %}
+  <meta name="twitter:card" content="{{ twitter_card }}">
+  <meta name="twitter:title" content="{{ doc_title }}">
+  <meta name="twitter:description" content="{{ desc }}">
+  {%- if og_image %}
+  <meta name="twitter:image" content="{{ og_image }}">
+  {%- endif %}
+  {%- if config.extra.seo and config.extra.seo.twitter_site is defined and config.extra.seo.twitter_site != "" %}
+  <meta name="twitter:site" content="{{ config.extra.seo.twitter_site }}">
+  {%- endif %}
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": {{ jsonld_type | json_encode() | safe }},
+    "name": {{ doc_title | json_encode() | safe }},
+    "description": {{ desc | json_encode() | safe }},
+    "url": {{ permalink | json_encode() | safe }}
+    {%- if lastmod %},
+    "dateModified": {{ lastmod | json_encode() | safe }}{% endif %}
+    {%- if not is_home %},
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": {{ config.title | json_encode() | safe }},
+      "url": {{ config.base_url | json_encode() | safe }}
+    }{% endif %},
+    "inLanguage": {{ (lang | default(value=config.default_language)) | json_encode() | safe }}
+    {%- if config.extra.seo and config.extra.seo.author is defined %},
+    "author": {
+      "@type": "Person",
+      "name": {{ config.extra.seo.author | json_encode() | safe }}
+    }{% endif %}
+  }
+  </script>

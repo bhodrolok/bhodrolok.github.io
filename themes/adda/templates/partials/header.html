@@ -1,0 +1,21 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-title" href="{{ get_url(path='/') }}">{{ config.extra.name | default(value=config.title) }}</a>
+    <nav class="site-nav" aria-label="Main">
+      {%- for item in config.extra.nav %}
+      <a href="{{ item.path }}"
+         {%- if current_path is defined and (current_path == item.path or (item.path != "/" and current_path is starting_with(pat=item.path))) %} aria-current="page"{% endif %}>{{ item.name }}</a>
+      {%- endfor %}
+    </nav>
+    <label class="theme-switch" title="Colour theme">
+      <span class="visually-hidden">Colour theme</span>
+      <select id="theme-select" aria-label="Colour theme">
+        <option value="system">system</option>
+        <option value="light">light</option>
+        <option value="dark">dark</option>
+        <option value="cyberpunk">cyberpunk</option>
+        <option value="coffee">coffee</option>
+      </select>
+    </label>
+  </div>
+</header>

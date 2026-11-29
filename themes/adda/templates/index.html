@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="home-intro">
+  {%- if config.extra.avatar %}
+  <img class="avatar" src="{{ get_url(path=config.extra.avatar) }}" alt="{{ config.extra.name }}" width="88" height="88" loading="eager">
+  {%- endif %}
+  <h1>{{ config.extra.name | default(value=config.title) }}</h1>
+  {%- if config.extra.bio %}
+  <p class="bio">{{ config.extra.bio }}</p>
+  {%- endif %}
+</section>
+
+<div class="prose">{{ section.content | safe }}</div>
+
+{% if build and build.recent %}
+<section class="recent" aria-labelledby="recent-heading">
+  <h2 id="recent-heading" class="section-label">Recently edited</h2>
+  <div class="cards">
+    {%- for item in build.recent %}
+    <a class="card" href="{{ item.url }}">
+      <span class="card-title">{{ item.title }}</span>
+      <span class="card-meta">
+        <time datetime="{{ item.modified }}">{{ item.modified | date(format=date_fmt) }}</time>
+        {%- if item.iterations and item.iterations > 0 %}
+        <span class="card-iterations">{{ item.iterations }} iteration{% if item.iterations != 1 %}s{% endif %}</span>
+        {%- endif %}
+      </span>
+    </a>
+    {%- endfor %}
+  </div>
+  <p class="recent-note">Inferred from this site's git history. See <a href="{{ get_url(path='/sitemap', trailing_slash=true) }}">/sitemap</a> for everything.</p>
+</section>
+{% endif %}
+{% endblock content %}

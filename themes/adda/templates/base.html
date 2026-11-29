@@ -1,0 +1,74 @@
+{%- set build = load_data(path="build-info.json", required=false) -%}
+{%- set sep = config.extra.title_separator | default(value=" · ") -%}
+{%- set date_fmt = config.extra.date_format | default(value="%b %-d, %Y") -%}
+{%- set site_theme = config.extra.default_theme | default(value="system") -%}
+{%- set is_home = current_path is defined and current_path == "/" -%}
+{%- set entry = false -%}
+{%- if page is defined %}{% set entry = page %}{% elif section is defined %}{% set entry = section %}{% endif -%}
+{%- set entry_title = "" -%}
+{%- if entry %}{% set entry_title = entry.title | default(value="") %}{% endif -%}
+{%- if is_home or entry_title == "" -%}{% set doc_title = config.title %}{%- else -%}{% set doc_title = entry_title ~ sep ~ config.title %}{%- endif -%}
+<!DOCTYPE html>
+<html lang="{{ lang | default(value=config.default_language) }}" data-theme="{{ site_theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* Resolve the stored colour mode before first paint to avoid a flash. */
+    (function () {
+      var m = null;
+      try { m = localStorage.getItem("adda-theme"); } catch (e) {}
+      var root = document.documentElement;
+      var valid = ["light", "dark", "cyberpunk", "coffee"];
+      var siteDefault = root.getAttribute("data-theme") || "system";
+      var mode = valid.indexOf(m) >= 0 ? m : (valid.indexOf(siteDefault) >= 0 ? siteDefault : "system");
+      var resolved = mode;
+      if (mode === "system") {
+        resolved = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      }
+      root.setAttribute("data-theme", resolved);
+      root.setAttribute("data-theme-mode", mode);
+    })();
+  </script>
+  {% include "partials/head.html" %}
+  <link rel="stylesheet" href="{{ get_url(path='adda.css') }}">
+  <link rel="stylesheet" href="{{ get_url(path='giallo-dark.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include "partials/header.html" %}
+  <main id="main" class="container">
+    {% block content %}{% endblock content %}
+  </main>
+  {% include "partials/footer.html" %}
+  <script>
+    (function () {
+      var KEY = "adda-theme";
+      var root = document.documentElement;
+      function system() {
+        return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      }
+      function apply(mode) {
+        root.setAttribute("data-theme", mode === "system" ? system() : mode);
+        root.setAttribute("data-theme-mode", mode);
+      }
+      var select = document.getElementById("theme-select");
+      if (select) {
+        select.value = root.getAttribute("data-theme-mode") || "system";
+        select.addEventListener("change", function () {
+          apply(this.value);
+          try { localStorage.setItem(KEY, this.value); } catch (e) {}
+        });
+      }
+      if (window.matchMedia) {
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        var onChange = function () {
+          if ((root.getAttribute("data-theme-mode") || "system") === "system") apply("system");
+        };
+        if (mq.addEventListener) mq.addEventListener("change", onChange);
+        else if (mq.addListener) mq.addListener(onChange);
+      }
+    })();
+  </script>
+</body>
+</html>
