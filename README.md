@@ -27,9 +27,8 @@ Zola needs to be installed ([installation docs](https://www.getzola.org/document
 1. runs `scripts/build-info.sh`, which reads the site's git history and writes
    a gitignored `build-info.json` (latest commit SHA + date, per-page
    created/modified dates, iteration counts, recently edited pages);
-2. runs `zola build`;
-3. measures the build time and injects it into the footer of every generated
-   page.
+2. runs `zola build`, measures how long it took, stores that duration in
+   `build-info.json` and rebuilds so the footer shows the real value.
 
 Plain `zola build` / `zola serve` still works: the footer and page metadata
 simply omit the git-derived parts (the template's `load_data` is `required=false`).

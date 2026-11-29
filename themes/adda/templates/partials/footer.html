@@ -35,8 +35,8 @@
       {%- endif %}
     </div>
 
-    {%- if config.extra.footer.show_build_time | default(value=true) %}
-    <p class="footer-build">This page was generated in about <span class="build-secs">__ADDA_BUILD_TIME__</span>s by <a href="https://www.getzola.org">Zola</a>.</p>
+    {%- if config.extra.footer.show_build_time | default(value=true) and build and build.site and build.site.build_seconds %}
+    <p class="footer-build">This page was generated in about <span class="build-secs">{{ build.site.build_seconds }}</span>s by <a href="https://www.getzola.org">Zola</a>.</p>
     {%- endif %}
   </div>
 </footer>

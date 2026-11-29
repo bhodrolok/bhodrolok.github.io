@@ -12,7 +12,14 @@ set -eu
 
 cd "$(dirname "$0")/.."
 
-OUT="${1:-build-info.json}"
+OUT="build-info.json"
+build_seconds=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --build-seconds) build_seconds="${2:-}"; shift 2 ;;
+    *) OUT="$1"; shift ;;
+  esac
+done
 
 if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   printf '{"site":null,"pages":[],"recent":[]}\n' > "$OUT"
@@ -69,8 +76,15 @@ if [ -n "$sha_full" ]; then
 fi
 
 if [ -n "$sha_full" ]; then
-  site_json=$(printf '{"sha":"%s","sha_full":"%s","branch":"%s","commit_date":"%s","generated_at":"%s"}' \
-    "$sha" "$sha_full" "$branch" "$commit_date" "$generated_at")
+  if [ -n "$build_seconds" ]; then
+    site_json=$(printf '{"sha":"%s","sha_full":"%s","branch":"%s","commit_date":"%s","generated_at":"%s","build_seconds":%s}' \
+      "$sha" "$sha_full" "$branch" "$commit_date" "$generated_at" "$build_seconds")
+  else
+    site_json=$(printf '{"sha":"%s","sha_full":"%s","branch":"%s","commit_date":"%s","generated_at":"%s"}' \
+      "$sha" "$sha_full" "$branch" "$commit_date" "$generated_at")
+  fi
+elif [ -n "$build_seconds" ]; then
+  site_json=$(printf '{"build_seconds":%s}' "$build_seconds")
 else
   site_json="null"
 fi

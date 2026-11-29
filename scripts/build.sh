@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Build the site the way the footer expects it:
 #   1. collect git metadata (build-info.json)
-#   2. build with zola
-#   3. inject the measured build time into every generated HTML page
+#   2. build once and measure how long it takes
+#   3. store that duration in build-info.json
+#   4. build again so the footer shows the measured value
 #
 # Extra arguments are passed through to `zola build`.
 set -euo pipefail
@@ -23,8 +24,7 @@ end=$(date +%s%N)
 ms=$(( (end - start) / 1000000 ))
 secs=$(awk -v ms="$ms" 'BEGIN { printf "%.3f", ms / 1000 }')
 
-if [ -d public ]; then
-  find public -type f -name '*.html' -print0 | xargs -0 -r sed -i "s/__ADDA_BUILD_TIME__/${secs}/g"
-fi
+./scripts/build-info.sh --build-seconds "$secs"
 
+zola build "$@" >/dev/null
 echo "Generated site in about ${secs}s -> public/"
