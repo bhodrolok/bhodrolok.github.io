@@ -4,7 +4,7 @@ description = "Sites and people I read"
 template = "prose.html"
 
 [extra]
-subtitle = "A small corner of the web I trust"
+subtitle = "blogs that I find interesting"
 +++
 
 The sites below are ones I actually read, not just bookmarked.
