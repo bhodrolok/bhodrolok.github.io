@@ -405,3 +405,7 @@ static/gifs/*
 static/audio/*
 
 *.pdf
+
+# adda: generated at build time
+build-info.json
+public-qa/
