@@ -31,8 +31,8 @@
     })();
   </script>
   {% include "partials/head.html" %}
-  <link rel="stylesheet" href="{{ get_url(path='adda.css') }}">
-  <link rel="stylesheet" href="{{ get_url(path='giallo-dark.css') }}">
+  <link rel="stylesheet" href="{{ get_url(path='adda.css', cachebust=true) }}">
+  <link rel="stylesheet" href="{{ get_url(path='giallo-dark.css', cachebust=true) }}">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
