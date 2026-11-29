@@ -4,29 +4,51 @@
 
 ---
 
-This site was created using the Rust-based Static Site Generator (SSG) [Zola](https://www.getzola.org/) with a modified version of the [Serene](https://github.com/isunjn/serene) theme applied.
+Built with [Zola](https://www.getzola.org/) (v0.23.6) and the custom, in-repo
+[`adda`](themes/adda) theme. No theme submodules — the whole theme lives in
+`themes/adda/` and is configured from `zola.toml`.
 
-**Setup**: Zola needs to be available on the system, the installation docs can be found from their [official site here](https://www.getzola.org/documentation/getting-started/installation/).
+## Pages
 
-> [!TIP]  
-> [Docker](https://www.getzola.org/documentation/getting-started/installation/#docker) might be the easiest way to get started if you want to keep Zola containerized (provided you already have [Docker installed](https://docs.docker.com/get-started/get-docker/) on your system of course): `docker pull ghcr.io/getzola/zola:v0.22.1`
+`/` · `/about` · `/uses` · `/now` · `/colophon` · `/contacts` · `/blogroll` ·
+`/links` · `/sitemap`
 
-> [!WARNING]
-> Use Zola version 0.22.1 as [0.23.0](https://github.com/getzola/zola/blob/master/CHANGELOG.md#0230-2026-08-05) introduced some breaking changes which haven't been incorporated into this project yet
+## Local development
 
-**Building**: `zola build`
+Zola needs to be installed ([installation docs](https://www.getzola.org/documentation/getting-started/installation/)).
 
-- This reads the config properties from the zola.toml file by default, to override this use the `--config your-config.toml` option before the `build` command. 
+```sh
+./scripts/serve.sh        # build-info + zola serve
+./scripts/build.sh        # build-info + zola build + build-time injection
+```
 
-**Serving**: `zola serve`
+`scripts/build.sh` is the important one. It:
 
-- Recommended to use an [ephemeral port](https://en.wikipedia.org/wiki/Ephemeral_port).
+1. runs `scripts/build-info.sh`, which reads the site's git history and writes
+   a gitignored `build-info.json` (latest commit SHA + date, per-page
+   created/modified dates, iteration counts, recently edited pages);
+2. runs `zola build`;
+3. measures the build time and injects it into the footer of every generated
+   page.
 
-Detailed documentation for creating a site like this of your own using zola can be found [here](https://www.getzola.org/documentation/getting-started/overview/).
-
-Zola is part of the `Jamstack` (JavaScript, APIs, and Markup) _ecosystem_, which is a modern, simple, cross-platform, web development *approach* that emphasizes _pre-building_ websites and serving them as static files really fast.
+Plain `zola build` / `zola serve` still works: the footer and page metadata
+simply omit the git-derived parts (the template's `load_data` is `required=false`).
 
 > [!NOTE]
-> This is different from sites built using Server-Side Rendering (SSR) where the output HTML pages are rendered dynamically on a server for each new user request, instead of serving pre-rendered/built pages. 
+> Chart the iteration counts and "recently edited" cards only reflect
+> *committed* changes. Commit, then re-run `./scripts/build-info.sh`
+> (or `./scripts/serve.sh`) to refresh them.
 
-You can read more about Jamstack [here](https://jamstack.org/) along with a list of other similar SSGs [here](https://jamstack.org/generators/).
+## Deploy
+
+Pushing to `main` triggers `.github/workflows/deploy-site.yaml`, which checks
+out with full history (`fetch-depth: 0` — required for the git metadata),
+installs Zola, runs `scripts/build.sh`, and publishes `public/` to `gh-pages`.
+
+## Customisation
+
+Everything site-specific lives in `zola.toml` under `[extra]`:
+identity, nav, contact links, footer toggles, SEO defaults, default colour
+mode. The four palettes (light, dark, cyberpunk, coffee) live in
+`themes/adda/sass/adda.scss`; the theme switch is a native `<select>` in the
+header, persisted with `localStorage` and defaulting to the OS preference.
